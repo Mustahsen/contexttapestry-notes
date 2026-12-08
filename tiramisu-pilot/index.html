@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Download the Çayyolu and Ümitköy tiramisu pilot dataset, with bilingual menu evidence, official sources, and a Python reuse example.">
+  <title>Çayyolu and Ümitköy tiramisu pilot | ContextTapestry</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Georgia, serif;
+      background: #fcf9f4;
+      color: #28201c;
+    }
+
+    body { margin: 0; }
+
+    main {
+      box-sizing: border-box;
+      max-width: 46rem;
+      margin-inline: auto;
+      padding: clamp(2rem, 8vw, 5rem) clamp(1.25rem, 5vw, 3rem);
+    }
+
+    .site-name {
+      padding-bottom: .85rem;
+      border-bottom: 1px solid #d6c3b7;
+      font: 600 .875rem/1.5 system-ui, sans-serif;
+      letter-spacing: .04em;
+    }
+
+    h1 {
+      margin: 1.7rem 0 1rem;
+      font-size: clamp(2.25rem, 7vw, 3.6rem);
+      font-weight: 500;
+      letter-spacing: -.045em;
+      line-height: 1.07;
+      text-wrap: balance;
+    }
+
+    h2 {
+      margin: 0 0 .65rem;
+      font-size: clamp(1.35rem, 4vw, 1.72rem);
+      line-height: 1.2;
+    }
+
+    p, li { font-size: 1.07rem; line-height: 1.65; }
+
+    p { margin: 0 0 .8rem; }
+
+    ul { margin: 0; padding-inline-start: 1.25rem; }
+
+    a { color: #762f20; text-underline-offset: .16em; }
+
+    .downloads {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .65rem 1rem;
+      margin: 1.1rem 0 0;
+      font: 550 .94rem/1.5 system-ui, sans-serif;
+    }
+
+    .download {
+      padding: .48rem .85rem;
+      border: 1px solid #762f20;
+      border-radius: .3rem;
+      background: #762f20;
+      color: #fff;
+    }
+
+    section {
+      margin-top: 1.65rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid #d6c3b7;
+    }
+
+    pre {
+      padding: .8rem 1rem;
+      overflow-x: auto;
+      border: 1px solid #dfcfc5;
+      border-radius: .3rem;
+      background: #f3ebe3;
+      font-size: .89rem;
+      line-height: 1.6;
+    }
+
+    code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="site-name"><a href="../">ContextTapestry notes</a></header>
+    <h1>Çayyolu and Ümitköy tiramisu pilot</h1>
+    <p>The three venue records include English and Turkish recommendations, menu evidence, and official sources checked on <time datetime="2026-12-08">8 December 2026</time>.</p>
+    <nav class="downloads" aria-label="Dataset downloads">
+      <a class="download" href="./cayyolu-umitkoy-tiramisu.csv" download>Download CSV</a>
+      <a href="https://contexttapestry.com/records/cayyolu-umitkoy-tiramisu.csv">Original CSV on ContextTapestry</a>
+    </nav>
+
+    <section aria-labelledby="reuse">
+      <h2 id="reuse">Find the Ümitköy venues in Python</h2>
+      <p>Save the CSV and run this code from the same folder. It prints the official menu link and source check date for Jolt Coffee and Double Zero.</p>
+      <pre><code>import csv
+
+with open("cayyolu-umitkoy-tiramisu.csv", encoding="utf-8-sig", newline="") as file:
+    for row in csv.DictReader(file):
+        if row["area"] == "Ümitköy":
+            print(row["venue"], row["menu_source_url"], row["sources_checked_on"])
+</code></pre>
+    </section>
+
+    <section aria-labelledby="originals">
+      <h2 id="originals">Original ContextTapestry comparisons</h2>
+      <ul>
+        <li><a href="https://contexttapestry.com/records/tiramisu-stops-cayyolu-umitkoy" hreflang="en">First published on ContextTapestry (English)</a></li>
+        <li lang="tr"><a href="https://contexttapestry.com/records/cayyolu-umitkoy-tiramisu-duraklari" hreflang="tr">İlk olarak ContextTapestry’de yayımlandı (Türkçe)</a></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
